@@ -11,8 +11,9 @@ public class Privilege {
     private Long id;
 
     private String name;
-//    mappedBy = "privileges"
-    @ManyToMany()
+
+
+    @ManyToMany(mappedBy = "privileges")
     private Collection<Role> roles;
 
     public Privilege() {
