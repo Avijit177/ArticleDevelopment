@@ -11,13 +11,13 @@ public class Role {
     private Long id;
 
 
-    //non owning side . mapped by (non owning side value defined in owning side) meaning role
-//    mappedBy = "roles"
-    @ManyToMany()
+    //non owning side store the mapped by value. mapped by (non owning side value defined in owning side) meaning role
+//
+    @ManyToMany(mappedBy = "roles")
     private Collection<User> users;
 
     @ManyToMany
-    //@JoinTable(name = "roles_privileges", joinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id"), inverseJoinColumns = @JoinColumn(name = "privilege_id", referencedColumnName = "id"))
+    @JoinTable(name = "roles_privileges", joinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id"), inverseJoinColumns = @JoinColumn(name = "privilege_id", referencedColumnName = "id"))
     private Collection<Privilege> privileges;
 
     private String name;
