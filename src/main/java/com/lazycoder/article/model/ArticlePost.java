@@ -18,7 +18,7 @@ public class ArticlePost {
     //For Web Post Uri (Non Api)
     private String sharableUrl;
     // Author Id FK or Creator ID or Created By
-    @JoinColumn(name = "user_id", unique = true, insertable = false, updatable = false)
+    @JoinColumn(name = "author_id", unique = true, insertable = false, updatable = false)
     @OneToOne(cascade = CascadeType.ALL)
     private User author;
     //Topic ID Fk
@@ -29,11 +29,11 @@ public class ArticlePost {
     private long createDateTime;
     private long updatedDateTime;
     //If updated by editor , Editor id
-   @JoinColumn(name = "user_id", unique = true, insertable = false, updatable = false)
+   @JoinColumn(name = "editor_id", unique = true, insertable = false, updatable = false)
     @OneToOne(cascade = CascadeType.ALL)
     private User editor;
     //Verified By Reviewer ID FK
-    @JoinColumn(name = "user_id", unique = true, insertable = false, updatable = false)
+    @JoinColumn(name = "verifier_id", unique = true, insertable = false, updatable = false)
     @OneToOne(cascade = CascadeType.ALL)
     private User verifier;
 
