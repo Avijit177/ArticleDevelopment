@@ -14,10 +14,10 @@ public class Topic {
     private String description;
     private long createDateTime;
     private long updatedDateTime;
-    @JoinColumn(name = "user_id", unique = true, insertable = false, updatable = false)
+    @JoinColumn(name = "creator_id", unique = true, insertable = false, updatable = false)
     @OneToOne(cascade = CascadeType.ALL)
     private User creator;
-    @JoinColumn(name = "user_id", unique = true, insertable = false, updatable = false)
+    @JoinColumn(name = "editor_id", unique = true, insertable = false, updatable = false)
     @OneToOne(cascade = CascadeType.ALL)
     private User editor;
 

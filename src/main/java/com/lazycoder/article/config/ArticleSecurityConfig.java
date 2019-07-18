@@ -13,7 +13,7 @@ public class ArticleSecurityConfig extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(final HttpSecurity http) throws Exception {
         // @formatter:off
-        http.csrf().disable().authorizeRequests().anyRequest().authenticated();
+        http.csrf().disable().authorizeRequests().anyRequest().permitAll();
     }
 
 }
