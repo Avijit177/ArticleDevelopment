@@ -2,6 +2,7 @@ package com.lazycoder.article.service;
 
 import com.lazycoder.article.model.PasswordResetToken;
 import com.lazycoder.article.model.User;
+import com.lazycoder.article.model.UserDto;
 import com.lazycoder.article.model.VerificationToken;
 import org.springframework.security.core.userdetails.UserDetailsService;
 
@@ -11,6 +12,8 @@ import java.util.Optional;
 
 public interface InterfaceUserDetailsService extends UserDetailsService {
     //User registerNewUserAccount(UserDto accountDto) throws UserAlreadyExistException;
+	
+	User registerNewUserAccount(UserDto accountDto);
 
     User getUser(String verificationToken);
 
