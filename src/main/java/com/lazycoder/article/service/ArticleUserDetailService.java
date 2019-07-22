@@ -1,5 +1,6 @@
 package com.lazycoder.article.service;
 
+import com.lazycoder.article.dto.UserDto;
 import com.lazycoder.article.model.*;
 import com.lazycoder.article.repo.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,6 +45,14 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
             throw new RuntimeException(e);
         }
     }
+    
+    
+    @Override
+	public User registerNewUserAccount(UserDto accountDto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 
     @Override
     public User getUser(String verificationToken) {
