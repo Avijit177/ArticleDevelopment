@@ -48,7 +48,7 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
     
     
     @Override
-	public User registerNewUserAccount(UserDto accountDto) {
+	public User registerNewUser(UserDto accountDto) {
 		// TODO Auto-generated method stub
 		return null;
 	}

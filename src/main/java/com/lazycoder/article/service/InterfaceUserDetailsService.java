@@ -13,7 +13,7 @@ import java.util.Optional;
 public interface InterfaceUserDetailsService extends UserDetailsService {
     //User registerNewUserAccount(UserDto accountDto) throws UserAlreadyExistException;
 	
-	User registerNewUserAccount(UserDto accountDto);
+	User registerNewUser(UserDto accountDto);
 
     User getUser(String verificationToken);
 
