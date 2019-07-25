@@ -1,5 +1,6 @@
 package com.lazycoder.article.service;
 
+import com.lazycoder.article.dto.UserDto;
 import com.lazycoder.article.model.*;
 import com.lazycoder.article.repo.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,7 +48,7 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
     
     
     @Override
-	public User registerNewUserAccount(UserDto accountDto) {
+	public User registerNewUser(UserDto accountDto) {
 		// TODO Auto-generated method stub
 		return null;
 	}
