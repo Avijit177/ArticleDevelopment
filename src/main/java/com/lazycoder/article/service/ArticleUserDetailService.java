@@ -44,6 +44,14 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
             throw new RuntimeException(e);
         }
     }
+    
+    
+    @Override
+	public User registerNewUserAccount(UserDto accountDto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 
     @Override
     public User getUser(String verificationToken) {
