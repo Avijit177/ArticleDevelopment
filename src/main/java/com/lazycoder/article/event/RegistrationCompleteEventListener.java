@@ -4,6 +4,7 @@ import com.lazycoder.article.model.User;
 import com.lazycoder.article.service.ArticleUserDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationListener;
+import org.springframework.context.MessageSource;
 import org.springframework.core.env.Environment;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -22,8 +23,8 @@ public class RegistrationCompleteEventListener implements ApplicationListener<On
 	@Autowired
 	private JavaMailSender mailSender;
 
-//	@Autowired
-//	private MessageSource messages;
+	@Autowired
+	private MessageSource messages;
 
 	@Autowired
 	private Environment env;
@@ -46,6 +47,8 @@ public class RegistrationCompleteEventListener implements ApplicationListener<On
 		final String recipientAddress = user.getEmail();
 		final String subject = "Registration Confirmation";
 		final String confirmationUrl = event.getAppUrl() +"/registrationConfirm.html?token=" + token;
+//		final String message = messages.getMessage("message.regSucc", null, event.getLocale());
+//		TODO: need to replace this message with locale for multiple language support.
 		final String message = "You registered successfully. We will send you a confirmation message to your email account";
 		final SimpleMailMessage email = new SimpleMailMessage();
 		email.setTo(recipientAddress);
