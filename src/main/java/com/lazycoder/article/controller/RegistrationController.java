@@ -3,9 +3,14 @@ package com.lazycoder.article.controller;
 import com.lazycoder.article.dto.UserDto;
 import com.lazycoder.article.event.OnRegistrationCompleteEvent;
 import com.lazycoder.article.model.User;
+import com.lazycoder.article.model.VerificationToken;
 import com.lazycoder.article.service.ArticleUserDetailService;
+import com.lazycoder.article.util.CommonUtil;
+import com.lazycoder.article.util.GenericResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.MessageSource;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -27,6 +32,16 @@ public class RegistrationController {
     private ArticleUserDetailService userDetailService;
 
 
+    @Autowired
+    private JavaMailSender mailSender;
+
+    @Autowired
+    private MessageSource messageSource;
+
+    @Autowired
+    private CommonUtil commonUtil;
+
+
     // Registration
 
 //    @RequestMapping(value = "/user/registration", method = RequestMethod.POST)
@@ -45,31 +60,37 @@ public class RegistrationController {
         final String result = userDetailService.validateVerificationToken(token);
         if (result.equals("valid")) {
             final User user = userDetailService.getUser(token);
-            // if (user.isUsing2FA()) {
-            // model.addAttribute("qr", userService.generateQRUrl(user));
-            // return "redirect:/qrcode.html?lang=" + locale.getLanguage();
-            // }
 
-
-            // authWithoutPassword(user);
 
             model.addAttribute("message", "message.accountVerified");
-            return "redirect:/console.html?lang=" + locale.getLanguage();
+            return "redirect:/home.html?lang=" + locale.getLanguage();
         }
 
         model.addAttribute("message", "auth.message." + result);
         model.addAttribute("expired", "expired".equals(result));
         model.addAttribute("token", token);
-        return "redirect:/badUser.html?lang=" + locale.getLanguage();
+        return "redirect:/failure.html?lang=" + locale.getLanguage();
     }
 
 
-    @PostMapping("/registration")
+    @PostMapping("/user/registration")
     public String registerUserAccount(@ModelAttribute("UserDto") UserDto userDto, final HttpServletRequest request) {
         User registeredUser = userDetailService.registerNewUser(userDto);
         eventPublisher.publishEvent(new OnRegistrationCompleteEvent(registeredUser, getAppUrl(request), request.getLocale()));
         return "login";
     }
+
+
+    @RequestMapping(value = "/resendRegistrationToken", method = RequestMethod.GET)
+    @ResponseBody
+    public GenericResponse resendRegistrationToken(final HttpServletRequest request, @RequestParam("token") final String existingToken) {
+        final VerificationToken newToken = userDetailService.generateNewVerificationToken(existingToken);
+        final User user = userDetailService.getUser(newToken.getToken());
+        mailSender.send(commonUtil.constructResendVerificationTokenEmail(getAppUrl(request), request.getLocale(), newToken, user));
+        return new GenericResponse(messageSource.getMessage("message.resendToken", null, request.getLocale()));
+
+    }
+
 
 
     private String getAppUrl(HttpServletRequest request) {
