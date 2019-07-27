@@ -1,10 +1,11 @@
 package com.lazycoder.article.model;
 
 import javax.persistence.*;
+
 import java.util.Calendar;
 import java.util.Date;
 
-//@Entity
+@Entity
 public class VerificationToken {
 
     private static final int EXPIRATION = 60 * 24;
@@ -70,7 +71,7 @@ public class VerificationToken {
 
     private Date calculateExpiryDate(final int expiryTimeInMinutes) {
         final Calendar cal = Calendar.getInstance();
-        cal.setTimeInMillis(new Date().getTime());
+        cal.setTimeInMillis(System.currentTimeMillis());
         cal.add(Calendar.MINUTE, expiryTimeInMinutes);
         return new Date(cal.getTime().getTime());
     }
