@@ -2,6 +2,7 @@ package com.lazycoder.article.service;
 
 import com.lazycoder.article.dto.UserDto;
 import com.lazycoder.article.model.*;
+import com.lazycoder.article.repo.PasswordResetTokenRepository;
 import com.lazycoder.article.repo.UserRepository;
 import com.lazycoder.article.repo.VerificationTokenRepository;
 import com.lazycoder.article.model.VerificationToken;
@@ -11,6 +12,8 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
@@ -21,6 +24,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+
+import static com.lazycoder.article.util.Constant.*;
 
 
 @Service
@@ -34,11 +39,13 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
     
     @Autowired
     private VerificationTokenRepository verificationTokenRepository;
-    
-    
-    public static final String TOKEN_INVALID = "invalidToken";
-    public static final String TOKEN_EXPIRED = "expired";
-    public static final String TOKEN_VALID = "valid";
+
+    @Autowired
+    private PasswordResetTokenRepository passwordResetTokenRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
@@ -107,12 +114,13 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
 
     @Override
     public void createPasswordResetTokenForUser(User user, String token) {
-
+        PasswordResetToken passwordResetToken = new PasswordResetToken(token,user);
+        passwordResetTokenRepository.save(passwordResetToken);
     }
 
     @Override
     public User findUserByEmail(String email) {
-        return null;
+        return userRepository.findByEmail(email);
     }
 
     @Override
@@ -132,12 +140,13 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
 
     @Override
     public void changeUserPassword(User user, String password) {
-
+        user.setPassword(passwordEncoder.encode(password));
+        userRepository.save(user);
     }
 
     @Override
-    public boolean checkIfValidOldPassword(User user, String password) {
-        return false;
+    public boolean checkIfValidOldPassword(User user, String oldPassword) {
+        return passwordEncoder.matches(oldPassword, user.getPassword());
     }
 
 	@Override
@@ -147,15 +156,15 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
 			return TOKEN_INVALID;
 		}
 
-		final User user = verificationToken.getUser();
 		final Calendar cal = Calendar.getInstance();
 		if ((verificationToken.getExpiryDate().getTime() - cal.getTime().getTime()) <= 0) {
 			//verificationTokenRepository.delete(verificationToken);
 			return TOKEN_EXPIRED;
 		}
+        final User user = verificationToken.getUser();
 		user.setEnabled(true);
 		userRepository.save(user);
-		verificationTokenRepository.delete(verificationToken);
+		//verificationTokenRepository.delete(verificationToken);
 		return TOKEN_VALID;
 	}
 

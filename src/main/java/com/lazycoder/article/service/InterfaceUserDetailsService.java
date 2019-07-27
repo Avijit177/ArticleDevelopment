@@ -40,7 +40,7 @@ public interface InterfaceUserDetailsService extends UserDetailsService {
 
     void changeUserPassword(User user, String password);
 
-    boolean checkIfValidOldPassword(User user, String password);
+    boolean checkIfValidOldPassword(User user, String oldPassword);
 
     String validateVerificationToken(String token);
 

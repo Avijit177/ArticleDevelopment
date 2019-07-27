@@ -48,7 +48,7 @@ public class CommonUtil {
 
 	public SimpleMailMessage constructResetTokenEmail(final String contextPath, final Locale locale, final String token,
 			final User user) {
-		final String url = contextPath + "/user/changePassword?id=" + user.getId() + "&token=" + token;
+		final String url = contextPath + "/confirm/password/reset?id=" + user.getId() + "&token=" + token;
 		final String message = messageSource.getMessage("message.resetPassword", null, locale);
 		return constructEmail("Reset Password", message + " \r\n" + url, user);
 	}
