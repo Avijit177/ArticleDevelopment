@@ -53,31 +53,38 @@ public class RegistrationController {
 //        eventPublisher.publishEvent(new OnRegistrationCompleteEvent(registered, getAppUrl(request),request.getLocale()));
 //        return "success";
 //    }
+    
+    
+    
+    @PostMapping("/user/registration")
+    public String registerUserAccount(@ModelAttribute("UserDto") UserDto userDto, final HttpServletRequest request) {
+        User registeredUser = userDetailService.registerNewUser(userDto);
+        eventPublisher.publishEvent(new OnRegistrationCompleteEvent(registeredUser, getAppUrl(request), request.getLocale()));
+        return "login";
+    }
 
     @RequestMapping(value = "/registrationConfirm", method = RequestMethod.GET)
     public String confirmRegistration(final HttpServletRequest request, final Model model, @RequestParam("token") final String token) throws UnsupportedEncodingException {
         Locale locale = request.getLocale();
         final String result = userDetailService.validateVerificationToken(token);
         if (result.equals("valid")) {
-            final User user = userDetailService.getUser(token);
+//        	 if you want to auto logged in user after registration confirmation then these lines will be needed. 
+//       	If logged in automatically then show after logged in landing page otherwise show login page	
 
+//            final User user = userDetailService.getUser(token);
+//            authWithoutPassword(user);
+//        	 model.addAttribute("message", "message.accountVerified");
+//            return "redirect:/home.html?lang=" + locale.getLanguage();
 
-            model.addAttribute("message", "message.accountVerified");
-            return "redirect:/home.html?lang=" + locale.getLanguage();
+       	  model.addAttribute("message", "message.accountVerified");
+          return "redirect:/login?lang=" + locale.getLanguage();
+
         }
 
         model.addAttribute("message", "auth.message." + result);
         model.addAttribute("expired", "expired".equals(result));
         model.addAttribute("token", token);
         return "redirect:/failure.html?lang=" + locale.getLanguage();
-    }
-
-
-    @PostMapping("/user/registration")
-    public String registerUserAccount(@ModelAttribute("UserDto") UserDto userDto, final HttpServletRequest request) {
-        User registeredUser = userDetailService.registerNewUser(userDto);
-        eventPublisher.publishEvent(new OnRegistrationCompleteEvent(registeredUser, getAppUrl(request), request.getLocale()));
-        return "login";
     }
 
 
@@ -88,10 +95,7 @@ public class RegistrationController {
         final User user = userDetailService.getUser(newToken.getToken());
         mailSender.send(commonUtil.constructResendVerificationTokenEmail(getAppUrl(request), request.getLocale(), newToken, user));
         return new GenericResponse(messageSource.getMessage("message.resendToken", null, request.getLocale()));
-
     }
-
-
 
     private String getAppUrl(HttpServletRequest request) {
         return "http://" + request.getServerName() + ":" + request.getServerPort() + request.getContextPath();

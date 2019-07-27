@@ -3,6 +3,9 @@ package com.lazycoder.article.service;
 import com.lazycoder.article.dto.UserDto;
 import com.lazycoder.article.model.*;
 import com.lazycoder.article.repo.UserRepository;
+import com.lazycoder.article.repo.VerificationTokenRepository;
+import com.lazycoder.article.model.VerificationToken;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -13,9 +16,11 @@ import org.springframework.stereotype.Service;
 import javax.servlet.http.HttpServletRequest;
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 
 @Service
@@ -26,6 +31,14 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
 
     @Autowired
     private HttpServletRequest request;
+    
+    @Autowired
+    private VerificationTokenRepository verificationTokenRepository;
+    
+    
+    public static final String TOKEN_INVALID = "invalidToken";
+    public static final String TOKEN_EXPIRED = "expired";
+    public static final String TOKEN_VALID = "valid";
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
@@ -54,10 +67,14 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
 	}
 
 
-    @Override
-    public User getUser(String verificationToken) {
-        return null;
-    }
+	@Override
+	public User getUser(String verificationToken) {
+		VerificationToken token = verificationTokenRepository.findByToken(verificationToken);
+		if (token != null) {
+			return token.getUser();
+		}
+		return null;
+	}
 
     @Override
     public void saveRegisteredUser(User user) {
@@ -70,8 +87,9 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
     }
 
     @Override
-    public void createVerificationTokenForUser(User user, String token) {
-
+    public void createAndSaveVerificationTokenForUser(User user, String token) {
+    	VerificationToken verificationToken = new VerificationToken(token, user);
+    	verificationTokenRepository.save(verificationToken);
     }
 
     @Override
@@ -81,6 +99,9 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
 
     @Override
     public VerificationToken generateNewVerificationToken(String token) {
+    	VerificationToken verificationToken = verificationTokenRepository.findByToken(token);
+    	verificationToken.updateToken(UUID.randomUUID().toString());
+    	verificationTokenRepository.save(verificationToken);
         return null;
     }
 
@@ -119,10 +140,24 @@ public class ArticleUserDetailService implements InterfaceUserDetailsService {
         return false;
     }
 
-    @Override
-    public String validateVerificationToken(String token) {
-        return null;
-    }
+	@Override
+	public String validateVerificationToken(String token) {
+		final VerificationToken verificationToken = verificationTokenRepository.findByToken(token);
+		if (verificationToken == null) {
+			return TOKEN_INVALID;
+		}
+
+		final User user = verificationToken.getUser();
+		final Calendar cal = Calendar.getInstance();
+		if ((verificationToken.getExpiryDate().getTime() - cal.getTime().getTime()) <= 0) {
+			//verificationTokenRepository.delete(verificationToken);
+			return TOKEN_EXPIRED;
+		}
+		user.setEnabled(true);
+		userRepository.save(user);
+		verificationTokenRepository.delete(verificationToken);
+		return TOKEN_VALID;
+	}
 
     @Override
     public String generateQRUrl(User user) throws UnsupportedEncodingException {

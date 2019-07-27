@@ -21,7 +21,7 @@ public interface InterfaceUserDetailsService extends UserDetailsService {
 
     void deleteUser(User user);
 
-    void createVerificationTokenForUser(User user, String token);
+    void createAndSaveVerificationTokenForUser(User user, String token);
 
     VerificationToken getVerificationToken(String VerificationToken);
 
