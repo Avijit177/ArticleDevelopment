@@ -47,6 +47,7 @@ public class MvcConfig implements WebMvcConfigurer {
         registry.addViewController("/change_password");
         registry.addViewController("/failure");
         registry.addViewController("/home");
+        registry.addViewController("/article_post");
     }
 
 
