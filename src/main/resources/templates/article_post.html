@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
 <head>
     <title>Article Upload</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
@@ -70,14 +70,14 @@
 
 
 
-<div class="row">
+<div class="row" style="margin-left: 30px; margin-top:30px; ">
     <div class="col-md-6">
         <div class="form-group row">
-            <div style="font-size: 18px;">
-                <p>Customers / New</p>
+            <div style="    font-size: 18px; margin-bottom: 15px; ">
+                <p>New Article</p>
             </div>
             <button id="insertCustomer" class="btn btn-info"
-                    style="margin-bottom: 15px; height: 35px; width: 70px;">Save</button>
+                    style="margin-bottom: 15px; margin-left: 15px; height: 35px; width: 70px;">Save</button>
             <button id="discardCustomer" onclick="formDiscard()" class="btn btn-defaul"
                     style="margin-bottom: 15px; height: 35px; width: 70px;">Discard</button>
         </div>
@@ -94,110 +94,121 @@
 
 
 
-    <div class="box-body">
+    <div style="margin-bottom: 15px; margin-left: 20px; margin-right: 20px; " class="box-body ">
 
         <div class="row">
             <div id="imgView"></div>
         </div>
         <div class="row">
-            <div class="col-md-2 panel panel-group">
+            <div class="col-md-6 panel panel-group">
                 <div class="form-group img">
 
-                    <label >Choose Photo</label> <img style="max-width: 100px;max-height: 200px;" id="blah" class=""
-                                                            src="/images/default.png" alt="your image" /> <input type='file'
-                                                                                                                 name="file" class="file" onchange="readURL(this);" id="image" />
+                    <label>Choose Photo</label> <img style="max-width: 100px;max-height: 200px;" id="blah" class=""
+                                                     src="/images/default.png" alt="your image"/>
+                    <input type='file'
+                           name="file"
+                           class="file"
+                           onchange="readURL(this);"
+                           id="image"/>
                 </div>
             </div>
 
 
-
-            <div class="col-md-5">
+            <div class="col-md-6">
                 <div class="form-group">
-                    <label >Name</label> <input type="text"
-                                                      class="form-control" 
-                                                      placeholder="Enter Name" name="name">
+                    <label>Title</label>
+                    <textarea type="text"
+                              class="form-control" rows="3"
+                              placeholder="Enter Title"
+                              name="title">
+
+                    </textarea>
                 </div>
             </div>
-            <div class="col-md-5">
-                <div class="form-group">
-                    <label >Language</label> <select
-                        name="language" class="form-control" multiple>
-                    <option value="English">English</option>
-                    <option value="Bangla">Bangla</option>
-                    <option value="English">Hindi</option>
-                    <option value="Bangla">Japanese</option>
-                </select>
-                </div>
-            </div>
+<!--            <div class="col-md-6">-->
+<!--                <div class="form-group">-->
+<!--                    <label >Language</label> <select-->
+<!--                        name="language" class="form-control" multiple>-->
+<!--                    <option value="English">English</option>-->
+<!--                    <option value="Bangla">Bangla</option>-->
+<!--                    <option value="English">Hindi</option>-->
+<!--                    <option value="Bangla">Japanese</option>-->
+<!--                </select>-->
+<!--                </div>-->
+<!--            </div>-->
         </div>
 
+        <div class="row">
+            <div class="col-md-11">
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea type="text"
+                           class="form-control" rows="10"
+                           placeholder="Enter Description"
+                              name="description" style="margin-bottom: 15px; margin-left: 20px;">
 
+                    </textarea>
+                </div>
+            </div>
+            <br>
+
+        </div>
 
 
         <div class="row">
 
             <div class="col-md-6">
-                <label >Address</label>
-                <div class="form-group">
-                    <input name="street" type="text" class="form-control"
-                            placeholder="Enter Street 1 ">
-                </div>
+<!--                <label >Address</label>-->
+<!--                <div class="form-group">-->
+<!--                    <input name="street" type="text" class="form-control"-->
+<!--                            placeholder="Enter Street 1 ">-->
+<!--                </div>-->
 
-                <div class="form-group">
+<!--                <div class="form-group">-->
 
-                    <input name="street2" type="text" class="form-control"
-                            placeholder="Enter Street 2">
-                </div>
+<!--                    <input name="street2" type="text" class="form-control"-->
+<!--                            placeholder="Enter Street 2">-->
+<!--                </div>-->
 
 
-                <div class="row">
-                    <div class="col-md-4">
+<!--                <div class="row">-->
+<!--                    <div class="col-md-4">-->
+<!--                        <div class="form-group">-->
+
+<!--                            <input name="city" type="text" class="form-control"-->
+<!--                                    placeholder="city">-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-md-4">-->
+<!--                        <div class="form-group">-->
+
+<!--                            <input name="state" type="text" class="form-control"-->
+<!--                                    placeholder="State">-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <div class="col-md-4">-->
+<!--                        <div class="form-group">-->
+
+<!--                            <input name="zip" type="text" class="form-control"-->
+<!--                                    placeholder="Zip">-->
+<!--                        </div>-->
+
+<!--                    </div>-->
+<!--                </div>-->
+
                         <div class="form-group">
 
-                            <input name="city" type="text" class="form-control"
-                                    placeholder="city">
-                        </div>
-                    </div>
-
-                    <div class="col-md-4">
-                        <div class="form-group">
-
-                            <input name="state" type="text" class="form-control"
-                                    placeholder="State">
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="form-group">
-
-                            <input name="zip" type="text" class="form-control"
-                                    placeholder="Zip">
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="form-group">
-
-                            <label >Country</label> <select
-                                name="country"  class="form-control">
-                            <option value="Bangladesh">Bangladesh</option>
-                            <option value="India">India</option>
-                            <option value="Srilanka">Srilanka</option>
-                            <option value="Australia">Australia</option>
-                            <option value="Nepal">Nepal</option>
-                            <option value="South Africa">South Africa</option>
+                            <label >Tag</label> <select multiple
+                                name="topic"  class="form-control">
+                            <option value="History">History</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Culture">Culture</option>
+                            <option value="Science">Science</option>
+                            <option value="Technology">Technology</option>
+                            <option value="General Knowledge">General Knowledge</option>
                         </select>
-
-
-
-                        </div>
-
-
-
                     </div>
-                </div>
 
 
 
@@ -206,9 +217,9 @@
 
 
                 <div class="form-group">
-                    <label >Fax</label>
-                    <input name="fax" type="text" class="form-control"
-                            placeholder="fax">
+                    <label >Author Name</label>
+                    <input name="author" type="text" class="form-control"
+                            placeholder="author name">
                 </div>
             </div>
 
@@ -218,37 +229,30 @@
 
             <div class="col-md-6 col-sm-6">
                 <div class="form-group">
-                    <label >Website</label> <input
-                        name="website" type="text" class="form-control"
+                    <label >Reference Url</label> <input
+                        name="newsReferenceUrl" type="text" class="form-control"
                          placeholder="e.g. www.something.com">
                 </div>
                 <div class="form-group">
-                    <label >Email</label> <input name="email"
-                                                       type="text" class="form-control" 
-                                                       placeholder="Enter email">
-                </div>
-                <div class="form-group">
-                    <label >Phone</label> <input name="phone"
-                                                       type="text" class="form-control" 
-                                                       placeholder="Enter Phone">
-                </div>
-                <div class="form-group">
-                    <label >Mobile</label> <input
-                        name="mobile" type="text" class="form-control"
-                         placeholder="Enter Mobile">
-                </div>
+                    <label >Published Date</label> <input name="publishDateTime"
+                                                       type="date" class="form-control"
+                                                       placeholder="Enter published date">
+<!--                </div>-->
+<!--                <div class="form-group">-->
+<!--                    <label >Phone</label> <input name="phone"-->
+<!--                                                       type="text" class="form-control" -->
+<!--                                                       placeholder="Enter Phone">-->
+<!--                </div>-->
+<!--                <div class="form-group">-->
+<!--                    <label >Mobile</label> <input-->
+<!--                        name="mobile" type="text" class="form-control"-->
+<!--                         placeholder="Enter Mobile">-->
+<!--                </div>-->
 
 
             </div>
         </div>
-        <!-- end of row -->
-        <!-- <div class="row">
-            <div class="col-md-6">
-                <div class="form-group">
-                    <button type="button" class="btn btn-info btn-block"
-                        data-toggle="modal" data-target="#myModal">Create
-                        Contact Person</button>
-                </div>-->
+    </div>
     </div>
     <!-- <div class="col-md-6">
        <div class="box-footer">
@@ -257,25 +261,6 @@
        </div>
    </div>  -->
 
-
-    <div class="row">
-
-
-
-
-
-
-
-
-
-        <!-- Modal starts here -->
-
-
-
-        <div></div>
-        <br>
-
-    </div>
 
 </form>
 
